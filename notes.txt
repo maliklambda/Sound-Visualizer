@@ -1,0 +1,86 @@
+Computation of Sound
+
+Part I - What is Sound?
+
+Sound = amount of compression of a medium (mostly air) over some time
+
+minimum pressure
+maximum pressure
+
+If soundwave repeats in a pattern, the wave length can be determined in Hertz
+
+-> Ears pick up soundwaves between 20 and 20.000 Hz
+- Harmonic sounds are often spaced with Integer gaps (e.g. 100, 200, 300, ...); Real world sounds may have any frequency though
+
+Hairs in inner ear pick up the compression of the air and send this raw info to the brain's auditory cortex -> parses the raw data into a frequency-domain-image:
+Y-axis: Amplitude - X-Axis: Frequency
+=> Sound = Frame of frequencies and amplitudes (independent of time)
+
+Jean-Baptiste Joseph-Fourier (19th century french mathematician) developed a formula to turn any pressure-wave into its frequency + amplitudes
+-> "Fourier transformation"
+
+Distance between two sounds of doubling frequencies is called an octave
+(Frequency*2 == octave+1)
+
+Part II - How do Computers listen?
+
+Pressure wave arrives at sensor -> acoustic wave is turned to electromagnetic wave [voltage] -> electrical signal is then fed to Analog-Digital-Converter (ADC) (samples amplitude of pressure wave at regular intervals & quantifies the pressure into numerical-vectors)
+-> processor
+-> Digital-Analog-Converter (DAC) (converts numerical-vectors to voltage)
+-> Speaker: converts voltage to air pressure (i.e. sound)
+
+PCM (Pulse Code Modulation): Most popular Encoding/Decoding system for sound, developed in 1937 by Alec Reeves
+
+Sampling = Process of converting a signal (e.g. function of continuous time or space) into a sequence of values
+
+Sampling Rate = Speed at which sound is digitalized; resolution that determines the highest possibly read frequency
+
+Nyquist Theorem: Relationship between a contiguous wave function that is stripped into a finite number of blocks and the ability to accurately reconstruct that wave from the blocks
+-> if the frequency is at most B Hertz, the preassure wave can be recreated entire accurate from sequence points spaced less than One-Half-B appart: 1/(2B)
+
+Bit Depth = Numeric Resolution of a stored sample -> describes how many discrete amplitudes can be described by a signal
+(Because the 16bits store a finite number of frequencies [Hz] with a finite number amplitudes [num_unique_amplitudes] -> more frequencies mean less amplitudes and vice-versa)
+
+Bit Depth depends on use-case: typical values are between 8 and 32 bit resolutions
+
+Multi-Channel-Audio = Digitalized sound representing multiple acoustic sources (e.g. and orchestra with different instruments)
+
+Mono-Aural Sound = Single streamed sound
+
+Stereo = Two streamed sound (2 Streams; Industry Standard)
+
+Sound is stored as sequences of PCM packets (other dormats exist)
+
+2 Popular formats: AIFF (Apple) & WAV (IBM) -> both are lossless formats
+
+MP3 (MPEG-1 Audio Layer 3) = lossy compressed format -> translates frequency domain using fourier transformation (or Linear Predictive Coding -> builds a simplified model of the human-throat e.g. to facilitate speach recognition) -> non-human-hearable frequencies (those irrelevant to human hearing) are discarded
+
+Part III - Synthesizing Sounds
+
+Signal Processing Network: Each node performs one operation that either generates or processes an audio signal
+
+Max Mathews: unit generator model = single map (or function) is applied to every sample (or Vec<Sample>)
+
+Parts of a simple Synthesis Algorithm using the unit generator model:
+1. Oscillator: Unit generator that generates a repeating wave pattern (constant tone) -> "wavetables" (may be simple wave fns or complex sound patterns)
+2. Envelope Generator: Takes a list of Time-Amplitude Instructions (at what time should the amplitude rise/fall) -> controls when the sound is hearable and when its not -> it returns an audio signal in the range 0..1 (per sample)
+3. Amplifier Code: multiplies (on a per-sample-basis) the wavetables from (1) with the output from (2)
+
+Multiple Oscillators can be combined using parallelism (e.g. additivie synthesis -> wave functions are added) or modulation (one oscillator modifies the amplitudes of another)
+More functions can be inserted before the amplifier code (e.g. a filter for specific wave patterns)
+
+Part IV - Sampling
+
+Samples are usually stored on disk
+Playback sound is proportional to the frequency -> playing a sound with twice the speed results in +1 Octave (= frequency*2)
+-> e.g. 220Hz sound; 2*Speed => 440Hz sound
+
+Determine Playback-Speed:
+- Metadata information in audio file
+- Loop points (points inside the wave function that may be repeated ad infinitum so that a sound seems to be continuous)
+
+Sources:
+- https://processing.org/tutorials/sound
+- https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem
+- https://de.wikipedia.org/wiki/Linear_Predictive_Coding
+- https://en.wikipedia.org/wiki/Fourier_transform
