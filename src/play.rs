@@ -15,12 +15,14 @@ pub fn play_and_display_sound(frequency_hertz: u32, duration_secs: u32, sound_fn
     let chart_width = 150;
 
     // Display frequency
+    println!("Frequency [Hz]:");
     let mut c = Chart::new(chart_width as u32, 10, 0 as f32, buf.len() as f32);
     c.borders();
     c.lineplot(&Shape::Continuous(Box::new(|_x| frequency_hertz as f32)))
         .display();
 
     // Display sound wave
+    println!("Sound Wave Function:");
     let mut c = Chart::new(chart_width as u32, chart_height, 0 as f32, buf.len() as f32);
     // c.borders();
     c.lineplot(&Shape::Continuous(Box::new(|x| {
