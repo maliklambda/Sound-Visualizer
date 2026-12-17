@@ -6,4 +6,4 @@ Out of the box supported wave functions are sinus, square and triangle.
 
 ## Example Output
 This is what an example output looks like.
-![Duration, frequency and wave function of a sound visualized in terminal](./assets/demo.png) 
+![Duration, frequency and wave function of a sound visualized in terminal](./assets/demo_new.png) 
